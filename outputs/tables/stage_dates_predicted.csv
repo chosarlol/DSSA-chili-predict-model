@@ -1,0 +1,687 @@
+block,stage_no,stage,threshold_gdd,predicted_date,predicted_DAT
+A01,1,Transplant,0.0,2026-07-04,0.0
+A01,2,Establishment,125.1,2026-07-11,7.0
+A01,3,Vegetative,535.6,2026-08-03,30.0
+A01,4,Flowering,796.7,2026-08-17,44.0
+A01,5,Fruit set,1060.6,2026-09-01,59.0
+A01,6,First harvest,1321.9,2026-09-16,74.0
+A01,10,End of cycle,2645.3,2026-11-30,149.0
+A02,1,Transplant,0.0,2026-07-05,0.0
+A02,2,Establishment,125.1,2026-07-12,7.0
+A02,3,Vegetative,535.6,2026-08-04,30.0
+A02,4,Flowering,796.7,2026-08-18,44.0
+A02,5,Fruit set,1060.6,2026-09-02,59.0
+A02,6,First harvest,1321.9,2026-09-17,74.0
+A02,10,End of cycle,2645.3,2026-12-02,150.0
+A03,1,Transplant,0.0,2026-07-06,0.0
+A03,2,Establishment,125.1,2026-07-13,7.0
+A03,3,Vegetative,535.6,2026-08-05,30.0
+A03,4,Flowering,796.7,2026-08-20,45.0
+A03,5,Fruit set,1060.6,2026-09-03,59.0
+A03,6,First harvest,1321.9,2026-09-18,74.0
+A03,10,End of cycle,2645.3,2026-12-03,150.0
+A04,1,Transplant,0.0,2026-07-07,0.0
+A04,2,Establishment,125.1,2026-07-14,7.0
+A04,3,Vegetative,535.6,2026-08-06,30.0
+A04,4,Flowering,796.7,2026-08-21,45.0
+A04,5,Fruit set,1060.6,2026-09-04,59.0
+A04,6,First harvest,1321.9,2026-09-19,74.0
+A04,10,End of cycle,2645.3,2026-12-04,150.0
+A05,1,Transplant,0.0,2026-07-08,0.0
+A05,2,Establishment,125.1,2026-07-15,7.0
+A05,3,Vegetative,535.6,2026-08-07,30.0
+A05,4,Flowering,796.7,2026-08-22,45.0
+A05,5,Fruit set,1060.6,2026-09-05,59.0
+A05,6,First harvest,1321.9,2026-09-20,74.0
+A05,10,End of cycle,2645.3,2026-12-05,150.0
+A06,1,Transplant,0.0,2026-07-16,0.0
+A06,2,Establishment,125.1,2026-07-23,7.0
+A06,3,Vegetative,535.6,2026-08-15,30.0
+A06,4,Flowering,796.7,2026-08-30,45.0
+A06,5,Fruit set,1060.6,2026-09-13,59.0
+A06,6,First harvest,1321.9,2026-09-29,75.0
+A06,10,End of cycle,2645.3,2026-12-13,150.0
+A07,1,Transplant,0.0,2026-07-08,0.0
+A07,2,Establishment,125.1,2026-07-15,7.0
+A07,3,Vegetative,535.6,2026-08-07,30.0
+A07,4,Flowering,796.7,2026-08-22,45.0
+A07,5,Fruit set,1060.6,2026-09-05,59.0
+A07,6,First harvest,1321.9,2026-09-20,74.0
+A07,10,End of cycle,2645.3,2026-12-05,150.0
+A08,1,Transplant,0.0,2026-07-08,0.0
+A08,2,Establishment,125.1,2026-07-15,7.0
+A08,3,Vegetative,535.6,2026-08-07,30.0
+A08,4,Flowering,796.7,2026-08-22,45.0
+A08,5,Fruit set,1060.6,2026-09-05,59.0
+A08,6,First harvest,1321.9,2026-09-20,74.0
+A08,10,End of cycle,2645.3,2026-12-05,150.0
+A09,1,Transplant,0.0,2026-07-08,0.0
+A09,2,Establishment,125.1,2026-07-15,7.0
+A09,3,Vegetative,535.6,2026-08-07,30.0
+A09,4,Flowering,796.7,2026-08-22,45.0
+A09,5,Fruit set,1060.6,2026-09-05,59.0
+A09,6,First harvest,1321.9,2026-09-20,74.0
+A09,10,End of cycle,2645.3,2026-12-05,150.0
+A10,1,Transplant,0.0,2026-07-07,0.0
+A10,2,Establishment,125.1,2026-07-14,7.0
+A10,3,Vegetative,535.6,2026-08-06,30.0
+A10,4,Flowering,796.7,2026-08-21,45.0
+A10,5,Fruit set,1060.6,2026-09-04,59.0
+A10,6,First harvest,1321.9,2026-09-19,74.0
+A10,10,End of cycle,2645.3,2026-12-04,150.0
+A11,1,Transplant,0.0,2026-07-16,0.0
+A11,2,Establishment,125.1,2026-07-23,7.0
+A11,3,Vegetative,535.6,2026-08-15,30.0
+A11,4,Flowering,796.7,2026-08-30,45.0
+A11,5,Fruit set,1060.6,2026-09-13,59.0
+A11,6,First harvest,1321.9,2026-09-29,75.0
+A11,10,End of cycle,2645.3,2026-12-13,150.0
+A12,1,Transplant,0.0,2026-07-17,0.0
+A12,2,Establishment,125.1,2026-07-24,7.0
+A12,3,Vegetative,535.6,2026-08-16,30.0
+A12,4,Flowering,796.7,2026-08-31,45.0
+A12,5,Fruit set,1060.6,2026-09-15,60.0
+A12,6,First harvest,1321.9,2026-09-30,75.0
+A12,10,End of cycle,2645.3,,
+A13,1,Transplant,0.0,2026-07-23,0.0
+A13,2,Establishment,125.1,2026-07-31,8.0
+A13,3,Vegetative,535.6,2026-08-23,31.0
+A13,4,Flowering,796.7,2026-09-06,45.0
+A13,5,Fruit set,1060.6,2026-09-21,60.0
+A13,6,First harvest,1321.9,2026-10-06,75.0
+A13,10,End of cycle,2645.3,,
+A14,1,Transplant,0.0,2026-07-18,0.0
+A14,2,Establishment,125.1,2026-07-25,7.0
+A14,3,Vegetative,535.6,2026-08-17,30.0
+A14,4,Flowering,796.7,2026-09-01,45.0
+A14,5,Fruit set,1060.6,2026-09-16,60.0
+A14,6,First harvest,1321.9,2026-10-01,75.0
+A14,10,End of cycle,2645.3,,
+A15,1,Transplant,0.0,2026-07-24,0.0
+A15,2,Establishment,125.1,2026-08-01,8.0
+A15,3,Vegetative,535.6,2026-08-24,31.0
+A15,4,Flowering,796.7,2026-09-07,45.0
+A15,5,Fruit set,1060.6,2026-09-22,60.0
+A15,6,First harvest,1321.9,2026-10-07,75.0
+A15,10,End of cycle,2645.3,,
+A16,1,Transplant,0.0,2026-07-25,0.0
+A16,2,Establishment,125.1,2026-08-02,8.0
+A16,3,Vegetative,535.6,2026-08-25,31.0
+A16,4,Flowering,796.7,2026-09-08,45.0
+A16,5,Fruit set,1060.6,2026-09-23,60.0
+A16,6,First harvest,1321.9,2026-10-08,75.0
+A16,10,End of cycle,2645.3,,
+A17,1,Transplant,0.0,2026-07-27,0.0
+A17,2,Establishment,125.1,2026-08-04,8.0
+A17,3,Vegetative,535.6,2026-08-27,31.0
+A17,4,Flowering,796.7,2026-09-10,45.0
+A17,5,Fruit set,1060.6,2026-09-25,60.0
+A17,6,First harvest,1321.9,2026-10-10,75.0
+A17,10,End of cycle,2645.3,,
+A18,1,Transplant,0.0,2026-07-28,0.0
+A18,2,Establishment,125.1,2026-08-05,8.0
+A18,3,Vegetative,535.6,2026-08-28,31.0
+A18,4,Flowering,796.7,2026-09-11,45.0
+A18,5,Fruit set,1060.6,2026-09-26,60.0
+A18,6,First harvest,1321.9,2026-10-11,75.0
+A18,10,End of cycle,2645.3,,
+A19,1,Transplant,0.0,2026-07-28,0.0
+A19,2,Establishment,125.1,2026-08-05,8.0
+A19,3,Vegetative,535.6,2026-08-28,31.0
+A19,4,Flowering,796.7,2026-09-11,45.0
+A19,5,Fruit set,1060.6,2026-09-26,60.0
+A19,6,First harvest,1321.9,2026-10-11,75.0
+A19,10,End of cycle,2645.3,,
+A20,1,Transplant,0.0,2026-07-29,0.0
+A20,2,Establishment,125.1,2026-08-06,8.0
+A20,3,Vegetative,535.6,2026-08-28,30.0
+A20,4,Flowering,796.7,2026-09-12,45.0
+A20,5,Fruit set,1060.6,2026-09-27,60.0
+A20,6,First harvest,1321.9,2026-10-12,75.0
+A20,10,End of cycle,2645.3,,
+A21,1,Transplant,0.0,2026-09-21,0.0
+A21,2,Establishment,125.1,2026-09-29,8.0
+A21,3,Vegetative,535.6,2026-10-22,31.0
+A21,4,Flowering,796.7,2026-11-06,46.0
+A21,5,Fruit set,1060.6,2026-11-21,61.0
+A21,6,First harvest,1321.9,2026-12-06,76.0
+A21,10,End of cycle,2645.3,,
+A22,1,Transplant,0.0,2026-08-31,0.0
+A22,2,Establishment,125.1,2026-09-07,7.0
+A22,3,Vegetative,535.6,2026-10-01,31.0
+A22,4,Flowering,796.7,2026-10-16,46.0
+A22,5,Fruit set,1060.6,2026-10-31,61.0
+A22,6,First harvest,1321.9,2026-11-15,76.0
+A22,10,End of cycle,2645.3,,
+A23,1,Transplant,0.0,2026-07-30,0.0
+A23,2,Establishment,125.1,2026-08-07,8.0
+A23,3,Vegetative,535.6,2026-08-29,30.0
+A23,4,Flowering,796.7,2026-09-13,45.0
+A23,5,Fruit set,1060.6,2026-09-28,60.0
+A23,6,First harvest,1321.9,2026-10-13,75.0
+A23,10,End of cycle,2645.3,,
+A24,1,Transplant,0.0,2026-07-31,0.0
+A24,2,Establishment,125.1,2026-08-08,8.0
+A24,3,Vegetative,535.6,2026-08-30,30.0
+A24,4,Flowering,796.7,2026-09-14,45.0
+A24,5,Fruit set,1060.6,2026-09-29,60.0
+A24,6,First harvest,1321.9,2026-10-14,75.0
+A24,10,End of cycle,2645.3,,
+A26,1,Transplant,0.0,2026-08-24,0.0
+A26,2,Establishment,125.1,2026-08-31,7.0
+A26,3,Vegetative,535.6,2026-09-24,31.0
+A26,4,Flowering,796.7,2026-10-09,46.0
+A26,5,Fruit set,1060.6,2026-10-24,61.0
+A26,6,First harvest,1321.9,2026-11-08,76.0
+A26,10,End of cycle,2645.3,,
+A27,1,Transplant,0.0,2026-08-19,0.0
+A27,2,Establishment,125.1,2026-08-26,7.0
+A27,3,Vegetative,535.6,2026-09-18,30.0
+A27,4,Flowering,796.7,2026-10-03,45.0
+A27,5,Fruit set,1060.6,2026-10-18,60.0
+A27,6,First harvest,1321.9,2026-11-02,75.0
+A27,10,End of cycle,2645.3,,
+A28,1,Transplant,0.0,2026-08-23,0.0
+A28,2,Establishment,125.1,2026-08-30,7.0
+A28,3,Vegetative,535.6,2026-09-22,30.0
+A28,4,Flowering,796.7,2026-10-08,46.0
+A28,5,Fruit set,1060.6,2026-10-23,61.0
+A28,6,First harvest,1321.9,2026-11-07,76.0
+A28,10,End of cycle,2645.3,,
+A29,1,Transplant,0.0,2026-08-19,0.0
+A29,2,Establishment,125.1,2026-08-26,7.0
+A29,3,Vegetative,535.6,2026-09-18,30.0
+A29,4,Flowering,796.7,2026-10-03,45.0
+A29,5,Fruit set,1060.6,2026-10-18,60.0
+A29,6,First harvest,1321.9,2026-11-02,75.0
+A29,10,End of cycle,2645.3,,
+A30,1,Transplant,0.0,2026-08-19,0.0
+A30,2,Establishment,125.1,2026-08-26,7.0
+A30,3,Vegetative,535.6,2026-09-18,30.0
+A30,4,Flowering,796.7,2026-10-03,45.0
+A30,5,Fruit set,1060.6,2026-10-18,60.0
+A30,6,First harvest,1321.9,2026-11-02,75.0
+A30,10,End of cycle,2645.3,,
+A32,1,Transplant,0.0,2026-08-31,0.0
+A32,2,Establishment,125.1,2026-09-07,7.0
+A32,3,Vegetative,535.6,2026-10-01,31.0
+A32,4,Flowering,796.7,2026-10-16,46.0
+A32,5,Fruit set,1060.6,2026-10-31,61.0
+A32,6,First harvest,1321.9,2026-11-15,76.0
+A32,10,End of cycle,2645.3,,
+A35,1,Transplant,0.0,2026-08-27,0.0
+A35,2,Establishment,125.1,2026-09-03,7.0
+A35,3,Vegetative,535.6,2026-09-27,31.0
+A35,4,Flowering,796.7,2026-10-12,46.0
+A35,5,Fruit set,1060.6,2026-10-27,61.0
+A35,6,First harvest,1321.9,2026-11-11,76.0
+A35,10,End of cycle,2645.3,,
+A36,1,Transplant,0.0,2026-08-27,0.0
+A36,2,Establishment,125.1,2026-09-03,7.0
+A36,3,Vegetative,535.6,2026-09-27,31.0
+A36,4,Flowering,796.7,2026-10-12,46.0
+A36,5,Fruit set,1060.6,2026-10-27,61.0
+A36,6,First harvest,1321.9,2026-11-11,76.0
+A36,10,End of cycle,2645.3,,
+A38,1,Transplant,0.0,2026-08-30,0.0
+A38,2,Establishment,125.1,2026-09-06,7.0
+A38,3,Vegetative,535.6,2026-09-30,31.0
+A38,4,Flowering,796.7,2026-10-15,46.0
+A38,5,Fruit set,1060.6,2026-10-30,61.0
+A38,6,First harvest,1321.9,2026-11-14,76.0
+A38,10,End of cycle,2645.3,,
+A39,1,Transplant,0.0,2026-08-29,0.0
+A39,2,Establishment,125.1,2026-09-05,7.0
+A39,3,Vegetative,535.6,2026-09-29,31.0
+A39,4,Flowering,796.7,2026-10-14,46.0
+A39,5,Fruit set,1060.6,2026-10-29,61.0
+A39,6,First harvest,1321.9,2026-11-13,76.0
+A39,10,End of cycle,2645.3,,
+A40,1,Transplant,0.0,2026-08-29,0.0
+A40,2,Establishment,125.1,2026-09-05,7.0
+A40,3,Vegetative,535.6,2026-09-29,31.0
+A40,4,Flowering,796.7,2026-10-14,46.0
+A40,5,Fruit set,1060.6,2026-10-29,61.0
+A40,6,First harvest,1321.9,2026-11-13,76.0
+A40,10,End of cycle,2645.3,,
+A41,1,Transplant,0.0,2026-08-28,0.0
+A41,2,Establishment,125.1,2026-09-04,7.0
+A41,3,Vegetative,535.6,2026-09-28,31.0
+A41,4,Flowering,796.7,2026-10-13,46.0
+A41,5,Fruit set,1060.6,2026-10-28,61.0
+A41,6,First harvest,1321.9,2026-11-12,76.0
+A41,10,End of cycle,2645.3,,
+A42,1,Transplant,0.0,2026-09-02,0.0
+A42,2,Establishment,125.1,2026-09-09,7.0
+A42,3,Vegetative,535.6,2026-10-03,31.0
+A42,4,Flowering,796.7,2026-10-18,46.0
+A42,5,Fruit set,1060.6,2026-11-02,61.0
+A42,6,First harvest,1321.9,2026-11-17,76.0
+A42,10,End of cycle,2645.3,,
+A43,1,Transplant,0.0,2026-10-07,0.0
+A43,2,Establishment,125.1,2026-10-15,8.0
+A43,3,Vegetative,535.6,2026-11-07,31.0
+A43,4,Flowering,796.7,2026-11-22,46.0
+A43,5,Fruit set,1060.6,2026-12-07,61.0
+A43,6,First harvest,1321.9,,
+A43,10,End of cycle,2645.3,,
+A44,1,Transplant,0.0,2026-09-01,0.0
+A44,2,Establishment,125.1,2026-09-08,7.0
+A44,3,Vegetative,535.6,2026-10-02,31.0
+A44,4,Flowering,796.7,2026-10-17,46.0
+A44,5,Fruit set,1060.6,2026-11-01,61.0
+A44,6,First harvest,1321.9,2026-11-16,76.0
+A44,10,End of cycle,2645.3,,
+A45,1,Transplant,0.0,2026-09-01,0.0
+A45,2,Establishment,125.1,2026-09-08,7.0
+A45,3,Vegetative,535.6,2026-10-02,31.0
+A45,4,Flowering,796.7,2026-10-17,46.0
+A45,5,Fruit set,1060.6,2026-11-01,61.0
+A45,6,First harvest,1321.9,2026-11-16,76.0
+A45,10,End of cycle,2645.3,,
+A46,1,Transplant,0.0,2026-09-02,0.0
+A46,2,Establishment,125.1,2026-09-09,7.0
+A46,3,Vegetative,535.6,2026-10-03,31.0
+A46,4,Flowering,796.7,2026-10-18,46.0
+A46,5,Fruit set,1060.6,2026-11-02,61.0
+A46,6,First harvest,1321.9,2026-11-17,76.0
+A46,10,End of cycle,2645.3,,
+A47,1,Transplant,0.0,2026-09-01,0.0
+A47,2,Establishment,125.1,2026-09-08,7.0
+A47,3,Vegetative,535.6,2026-10-02,31.0
+A47,4,Flowering,796.7,2026-10-17,46.0
+A47,5,Fruit set,1060.6,2026-11-01,61.0
+A47,6,First harvest,1321.9,2026-11-16,76.0
+A47,10,End of cycle,2645.3,,
+A48,1,Transplant,0.0,2026-09-01,0.0
+A48,2,Establishment,125.1,2026-09-08,7.0
+A48,3,Vegetative,535.6,2026-10-02,31.0
+A48,4,Flowering,796.7,2026-10-17,46.0
+A48,5,Fruit set,1060.6,2026-11-01,61.0
+A48,6,First harvest,1321.9,2026-11-16,76.0
+A48,10,End of cycle,2645.3,,
+A52,1,Transplant,0.0,2026-09-07,0.0
+A52,2,Establishment,125.1,2026-09-15,8.0
+A52,3,Vegetative,535.6,2026-10-08,31.0
+A52,4,Flowering,796.7,2026-10-23,46.0
+A52,5,Fruit set,1060.6,2026-11-07,61.0
+A52,6,First harvest,1321.9,2026-11-22,76.0
+A52,10,End of cycle,2645.3,,
+A53,1,Transplant,0.0,2026-09-07,0.0
+A53,2,Establishment,125.1,2026-09-15,8.0
+A53,3,Vegetative,535.6,2026-10-08,31.0
+A53,4,Flowering,796.7,2026-10-23,46.0
+A53,5,Fruit set,1060.6,2026-11-07,61.0
+A53,6,First harvest,1321.9,2026-11-22,76.0
+A53,10,End of cycle,2645.3,,
+A54,1,Transplant,0.0,2026-09-08,0.0
+A54,2,Establishment,125.1,2026-09-16,8.0
+A54,3,Vegetative,535.6,2026-10-09,31.0
+A54,4,Flowering,796.7,2026-10-24,46.0
+A54,5,Fruit set,1060.6,2026-11-08,61.0
+A54,6,First harvest,1321.9,2026-11-23,76.0
+A54,10,End of cycle,2645.3,,
+A56,1,Transplant,0.0,2026-09-16,0.0
+A56,2,Establishment,125.1,2026-09-24,8.0
+A56,3,Vegetative,535.6,2026-10-17,31.0
+A56,4,Flowering,796.7,2026-11-01,46.0
+A56,5,Fruit set,1060.6,2026-11-16,61.0
+A56,6,First harvest,1321.9,2026-12-01,76.0
+A56,10,End of cycle,2645.3,,
+A57,1,Transplant,0.0,2026-09-12,0.0
+A57,2,Establishment,125.1,2026-09-20,8.0
+A57,3,Vegetative,535.6,2026-10-13,31.0
+A57,4,Flowering,796.7,2026-10-28,46.0
+A57,5,Fruit set,1060.6,2026-11-12,61.0
+A57,6,First harvest,1321.9,2026-11-27,76.0
+A57,10,End of cycle,2645.3,,
+A58,1,Transplant,0.0,2026-09-13,0.0
+A58,2,Establishment,125.1,2026-09-21,8.0
+A58,3,Vegetative,535.6,2026-10-14,31.0
+A58,4,Flowering,796.7,2026-10-29,46.0
+A58,5,Fruit set,1060.6,2026-11-13,61.0
+A58,6,First harvest,1321.9,2026-11-28,76.0
+A58,10,End of cycle,2645.3,,
+A59,1,Transplant,0.0,2026-09-08,0.0
+A59,2,Establishment,125.1,2026-09-16,8.0
+A59,3,Vegetative,535.6,2026-10-09,31.0
+A59,4,Flowering,796.7,2026-10-24,46.0
+A59,5,Fruit set,1060.6,2026-11-08,61.0
+A59,6,First harvest,1321.9,2026-11-23,76.0
+A59,10,End of cycle,2645.3,,
+A60,1,Transplant,0.0,2026-09-19,0.0
+A60,2,Establishment,125.1,2026-09-27,8.0
+A60,3,Vegetative,535.6,2026-10-20,31.0
+A60,4,Flowering,796.7,2026-11-04,46.0
+A60,5,Fruit set,1060.6,2026-11-20,62.0
+A60,6,First harvest,1321.9,2026-12-04,76.0
+A60,10,End of cycle,2645.3,,
+A61,1,Transplant,0.0,2026-09-15,0.0
+A61,2,Establishment,125.1,2026-09-23,8.0
+A61,3,Vegetative,535.6,2026-10-16,31.0
+A61,4,Flowering,796.7,2026-10-31,46.0
+A61,5,Fruit set,1060.6,2026-11-15,61.0
+A61,6,First harvest,1321.9,2026-11-30,76.0
+A61,10,End of cycle,2645.3,,
+A62,1,Transplant,0.0,2026-09-14,0.0
+A62,2,Establishment,125.1,2026-09-22,8.0
+A62,3,Vegetative,535.6,2026-10-15,31.0
+A62,4,Flowering,796.7,2026-10-30,46.0
+A62,5,Fruit set,1060.6,2026-11-14,61.0
+A62,6,First harvest,1321.9,2026-11-29,76.0
+A62,10,End of cycle,2645.3,,
+A63,1,Transplant,0.0,2026-09-13,0.0
+A63,2,Establishment,125.1,2026-09-21,8.0
+A63,3,Vegetative,535.6,2026-10-14,31.0
+A63,4,Flowering,796.7,2026-10-29,46.0
+A63,5,Fruit set,1060.6,2026-11-13,61.0
+A63,6,First harvest,1321.9,2026-11-28,76.0
+A63,10,End of cycle,2645.3,,
+A64,1,Transplant,0.0,2026-09-17,0.0
+A64,2,Establishment,125.1,2026-09-25,8.0
+A64,3,Vegetative,535.6,2026-10-18,31.0
+A64,4,Flowering,796.7,2026-11-02,46.0
+A64,5,Fruit set,1060.6,2026-11-17,61.0
+A64,6,First harvest,1321.9,2026-12-02,76.0
+A64,10,End of cycle,2645.3,,
+A65,1,Transplant,0.0,2026-09-18,0.0
+A65,2,Establishment,125.1,2026-09-26,8.0
+A65,3,Vegetative,535.6,2026-10-19,31.0
+A65,4,Flowering,796.7,2026-11-03,46.0
+A65,5,Fruit set,1060.6,2026-11-18,61.0
+A65,6,First harvest,1321.9,2026-12-03,76.0
+A65,10,End of cycle,2645.3,,
+A66,1,Transplant,0.0,2026-09-19,0.0
+A66,2,Establishment,125.1,2026-09-27,8.0
+A66,3,Vegetative,535.6,2026-10-20,31.0
+A66,4,Flowering,796.7,2026-11-04,46.0
+A66,5,Fruit set,1060.6,2026-11-20,62.0
+A66,6,First harvest,1321.9,2026-12-04,76.0
+A66,10,End of cycle,2645.3,,
+B01,1,Transplant,0.0,2026-07-18,0.0
+B01,2,Establishment,125.1,2026-07-25,7.0
+B01,3,Vegetative,535.6,2026-08-17,30.0
+B01,4,Flowering,796.7,2026-09-01,45.0
+B01,5,Fruit set,1060.6,2026-09-16,60.0
+B01,6,First harvest,1321.9,2026-10-01,75.0
+B01,10,End of cycle,2645.3,,
+B02,1,Transplant,0.0,2026-07-07,0.0
+B02,2,Establishment,125.1,2026-07-14,7.0
+B02,3,Vegetative,535.6,2026-08-06,30.0
+B02,4,Flowering,796.7,2026-08-21,45.0
+B02,5,Fruit set,1060.6,2026-09-04,59.0
+B02,6,First harvest,1321.9,2026-09-19,74.0
+B02,10,End of cycle,2645.3,2026-12-04,150.0
+B03,1,Transplant,0.0,2026-07-06,0.0
+B03,2,Establishment,125.1,2026-07-13,7.0
+B03,3,Vegetative,535.6,2026-08-05,30.0
+B03,4,Flowering,796.7,2026-08-20,45.0
+B03,5,Fruit set,1060.6,2026-09-03,59.0
+B03,6,First harvest,1321.9,2026-09-18,74.0
+B03,10,End of cycle,2645.3,2026-12-03,150.0
+B04,1,Transplant,0.0,2026-07-06,0.0
+B04,2,Establishment,125.1,2026-07-13,7.0
+B04,3,Vegetative,535.6,2026-08-05,30.0
+B04,4,Flowering,796.7,2026-08-20,45.0
+B04,5,Fruit set,1060.6,2026-09-03,59.0
+B04,6,First harvest,1321.9,2026-09-18,74.0
+B04,10,End of cycle,2645.3,2026-12-03,150.0
+B05,1,Transplant,0.0,2026-07-04,0.0
+B05,2,Establishment,125.1,2026-07-11,7.0
+B05,3,Vegetative,535.6,2026-08-03,30.0
+B05,4,Flowering,796.7,2026-08-17,44.0
+B05,5,Fruit set,1060.6,2026-09-01,59.0
+B05,6,First harvest,1321.9,2026-09-16,74.0
+B05,10,End of cycle,2645.3,2026-11-30,149.0
+B06,1,Transplant,0.0,2026-07-04,0.0
+B06,2,Establishment,125.1,2026-07-11,7.0
+B06,3,Vegetative,535.6,2026-08-03,30.0
+B06,4,Flowering,796.7,2026-08-17,44.0
+B06,5,Fruit set,1060.6,2026-09-01,59.0
+B06,6,First harvest,1321.9,2026-09-16,74.0
+B06,10,End of cycle,2645.3,2026-11-30,149.0
+B07,1,Transplant,0.0,2026-07-05,0.0
+B07,2,Establishment,125.1,2026-07-12,7.0
+B07,3,Vegetative,535.6,2026-08-04,30.0
+B07,4,Flowering,796.7,2026-08-18,44.0
+B07,5,Fruit set,1060.6,2026-09-02,59.0
+B07,6,First harvest,1321.9,2026-09-17,74.0
+B07,10,End of cycle,2645.3,2026-12-02,150.0
+B08,1,Transplant,0.0,2026-07-05,0.0
+B08,2,Establishment,125.1,2026-07-12,7.0
+B08,3,Vegetative,535.6,2026-08-04,30.0
+B08,4,Flowering,796.7,2026-08-18,44.0
+B08,5,Fruit set,1060.6,2026-09-02,59.0
+B08,6,First harvest,1321.9,2026-09-17,74.0
+B08,10,End of cycle,2645.3,2026-12-02,150.0
+B11,1,Transplant,0.0,2026-08-01,0.0
+B11,2,Establishment,125.1,2026-08-08,7.0
+B11,3,Vegetative,535.6,2026-08-31,30.0
+B11,4,Flowering,796.7,2026-09-15,45.0
+B11,5,Fruit set,1060.6,2026-09-30,60.0
+B11,6,First harvest,1321.9,2026-10-15,75.0
+B11,10,End of cycle,2645.3,,
+B12,1,Transplant,0.0,2026-08-04,0.0
+B12,2,Establishment,125.1,2026-08-12,8.0
+B12,3,Vegetative,535.6,2026-09-03,30.0
+B12,4,Flowering,796.7,2026-09-18,45.0
+B12,5,Fruit set,1060.6,2026-10-03,60.0
+B12,6,First harvest,1321.9,2026-10-18,75.0
+B12,10,End of cycle,2645.3,,
+B13,1,Transplant,0.0,2026-08-02,0.0
+B13,2,Establishment,125.1,2026-08-10,8.0
+B13,3,Vegetative,535.6,2026-09-01,30.0
+B13,4,Flowering,796.7,2026-09-16,45.0
+B13,5,Fruit set,1060.6,2026-10-01,60.0
+B13,6,First harvest,1321.9,2026-10-16,75.0
+B13,10,End of cycle,2645.3,,
+B14,1,Transplant,0.0,2026-08-06,0.0
+B14,2,Establishment,125.1,2026-08-14,8.0
+B14,3,Vegetative,535.6,2026-09-05,30.0
+B14,4,Flowering,796.7,2026-09-20,45.0
+B14,5,Fruit set,1060.6,2026-10-05,60.0
+B14,6,First harvest,1321.9,2026-10-20,75.0
+B14,10,End of cycle,2645.3,,
+B15,1,Transplant,0.0,2026-08-08,0.0
+B15,2,Establishment,125.1,2026-08-16,8.0
+B15,3,Vegetative,535.6,2026-09-07,30.0
+B15,4,Flowering,796.7,2026-09-22,45.0
+B15,5,Fruit set,1060.6,2026-10-07,60.0
+B15,6,First harvest,1321.9,2026-10-22,75.0
+B15,10,End of cycle,2645.3,,
+B16,1,Transplant,0.0,2026-08-07,0.0
+B16,2,Establishment,125.1,2026-08-15,8.0
+B16,3,Vegetative,535.6,2026-09-06,30.0
+B16,4,Flowering,796.7,2026-09-21,45.0
+B16,5,Fruit set,1060.6,2026-10-06,60.0
+B16,6,First harvest,1321.9,2026-10-21,75.0
+B16,10,End of cycle,2645.3,,
+B17,1,Transplant,0.0,2026-08-17,0.0
+B17,2,Establishment,125.1,2026-08-24,7.0
+B17,3,Vegetative,535.6,2026-09-16,30.0
+B17,4,Flowering,796.7,2026-10-02,46.0
+B17,5,Fruit set,1060.6,2026-10-16,60.0
+B17,6,First harvest,1321.9,2026-11-01,76.0
+B17,10,End of cycle,2645.3,,
+B18,1,Transplant,0.0,2026-08-16,0.0
+B18,2,Establishment,125.1,2026-08-24,8.0
+B18,3,Vegetative,535.6,2026-09-15,30.0
+B18,4,Flowering,796.7,2026-10-01,46.0
+B18,5,Fruit set,1060.6,2026-10-16,61.0
+B18,6,First harvest,1321.9,2026-10-31,76.0
+B18,10,End of cycle,2645.3,,
+B19,1,Transplant,0.0,2026-08-09,0.0
+B19,2,Establishment,125.1,2026-08-16,7.0
+B19,3,Vegetative,535.6,2026-09-08,30.0
+B19,4,Flowering,796.7,2026-09-23,45.0
+B19,5,Fruit set,1060.6,2026-10-08,60.0
+B19,6,First harvest,1321.9,2026-10-23,75.0
+B19,10,End of cycle,2645.3,,
+B20,1,Transplant,0.0,2026-08-14,0.0
+B20,2,Establishment,125.1,2026-08-22,8.0
+B20,3,Vegetative,535.6,2026-09-13,30.0
+B20,4,Flowering,796.7,2026-09-28,45.0
+B20,5,Fruit set,1060.6,2026-10-13,60.0
+B20,6,First harvest,1321.9,2026-10-28,75.0
+B20,10,End of cycle,2645.3,,
+B21,1,Transplant,0.0,2026-08-13,0.0
+B21,2,Establishment,125.1,2026-08-21,8.0
+B21,3,Vegetative,535.6,2026-09-12,30.0
+B21,4,Flowering,796.7,2026-09-27,45.0
+B21,5,Fruit set,1060.6,2026-10-12,60.0
+B21,6,First harvest,1321.9,2026-10-27,75.0
+B21,10,End of cycle,2645.3,,
+B22,1,Transplant,0.0,2026-08-15,0.0
+B22,2,Establishment,125.1,2026-08-23,8.0
+B22,3,Vegetative,535.6,2026-09-14,30.0
+B22,4,Flowering,796.7,2026-09-30,46.0
+B22,5,Fruit set,1060.6,2026-10-14,60.0
+B22,6,First harvest,1321.9,2026-10-30,76.0
+B22,10,End of cycle,2645.3,,
+B23,1,Transplant,0.0,2026-08-15,0.0
+B23,2,Establishment,125.1,2026-08-23,8.0
+B23,3,Vegetative,535.6,2026-09-14,30.0
+B23,4,Flowering,796.7,2026-09-30,46.0
+B23,5,Fruit set,1060.6,2026-10-14,60.0
+B23,6,First harvest,1321.9,2026-10-30,76.0
+B23,10,End of cycle,2645.3,,
+B24,1,Transplant,0.0,2026-08-15,0.0
+B24,2,Establishment,125.1,2026-08-23,8.0
+B24,3,Vegetative,535.6,2026-09-14,30.0
+B24,4,Flowering,796.7,2026-09-30,46.0
+B24,5,Fruit set,1060.6,2026-10-14,60.0
+B24,6,First harvest,1321.9,2026-10-30,76.0
+B24,10,End of cycle,2645.3,,
+B25,1,Transplant,0.0,2026-08-22,0.0
+B25,2,Establishment,125.1,2026-08-29,7.0
+B25,3,Vegetative,535.6,2026-09-21,30.0
+B25,4,Flowering,796.7,2026-10-06,45.0
+B25,5,Fruit set,1060.6,2026-10-22,61.0
+B25,6,First harvest,1321.9,2026-11-06,76.0
+B25,10,End of cycle,2645.3,,
+B26,1,Transplant,0.0,2026-08-22,0.0
+B26,2,Establishment,125.1,2026-08-29,7.0
+B26,3,Vegetative,535.6,2026-09-21,30.0
+B26,4,Flowering,796.7,2026-10-06,45.0
+B26,5,Fruit set,1060.6,2026-10-22,61.0
+B26,6,First harvest,1321.9,2026-11-06,76.0
+B26,10,End of cycle,2645.3,,
+B27,1,Transplant,0.0,2026-10-17,0.0
+B27,2,Establishment,125.1,2026-10-25,8.0
+B27,3,Vegetative,535.6,2026-11-17,31.0
+B27,4,Flowering,796.7,2026-12-02,46.0
+B27,5,Fruit set,1060.6,,
+B27,6,First harvest,1321.9,,
+B27,10,End of cycle,2645.3,,
+B28,1,Transplant,0.0,2026-08-21,0.0
+B28,2,Establishment,125.1,2026-08-28,7.0
+B28,3,Vegetative,535.6,2026-09-20,30.0
+B28,4,Flowering,796.7,2026-10-05,45.0
+B28,5,Fruit set,1060.6,2026-10-21,61.0
+B28,6,First harvest,1321.9,2026-11-05,76.0
+B28,10,End of cycle,2645.3,,
+B29,1,Transplant,0.0,2026-08-21,0.0
+B29,2,Establishment,125.1,2026-08-28,7.0
+B29,3,Vegetative,535.6,2026-09-20,30.0
+B29,4,Flowering,796.7,2026-10-05,45.0
+B29,5,Fruit set,1060.6,2026-10-21,61.0
+B29,6,First harvest,1321.9,2026-11-05,76.0
+B29,10,End of cycle,2645.3,,
+B30,1,Transplant,0.0,2026-08-20,0.0
+B30,2,Establishment,125.1,2026-08-27,7.0
+B30,3,Vegetative,535.6,2026-09-19,30.0
+B30,4,Flowering,796.7,2026-10-04,45.0
+B30,5,Fruit set,1060.6,2026-10-20,61.0
+B30,6,First harvest,1321.9,2026-11-04,76.0
+B30,10,End of cycle,2645.3,,
+B31,1,Transplant,0.0,2026-08-18,0.0
+B31,2,Establishment,125.1,2026-08-25,7.0
+B31,3,Vegetative,535.6,2026-09-17,30.0
+B31,4,Flowering,796.7,2026-10-02,45.0
+B31,5,Fruit set,1060.6,2026-10-17,60.0
+B31,6,First harvest,1321.9,2026-11-02,76.0
+B31,10,End of cycle,2645.3,,
+B32,1,Transplant,0.0,2026-08-15,0.0
+B32,2,Establishment,125.1,2026-08-23,8.0
+B32,3,Vegetative,535.6,2026-09-14,30.0
+B32,4,Flowering,796.7,2026-09-30,46.0
+B32,5,Fruit set,1060.6,2026-10-14,60.0
+B32,6,First harvest,1321.9,2026-10-30,76.0
+B32,10,End of cycle,2645.3,,
+B33,1,Transplant,0.0,2026-09-16,0.0
+B33,2,Establishment,125.1,2026-09-24,8.0
+B33,3,Vegetative,535.6,2026-10-17,31.0
+B33,4,Flowering,796.7,2026-11-01,46.0
+B33,5,Fruit set,1060.6,2026-11-16,61.0
+B33,6,First harvest,1321.9,2026-12-01,76.0
+B33,10,End of cycle,2645.3,,
+B34,1,Transplant,0.0,2026-10-07,0.0
+B34,2,Establishment,125.1,2026-10-15,8.0
+B34,3,Vegetative,535.6,2026-11-07,31.0
+B34,4,Flowering,796.7,2026-11-22,46.0
+B34,5,Fruit set,1060.6,2026-12-07,61.0
+B34,6,First harvest,1321.9,,
+B34,10,End of cycle,2645.3,,
+B35,1,Transplant,0.0,2026-10-08,0.0
+B35,2,Establishment,125.1,2026-10-16,8.0
+B35,3,Vegetative,535.6,2026-11-08,31.0
+B35,4,Flowering,796.7,2026-11-23,46.0
+B35,5,Fruit set,1060.6,2026-12-08,61.0
+B35,6,First harvest,1321.9,,
+B35,10,End of cycle,2645.3,,
+B36,1,Transplant,0.0,2026-10-09,0.0
+B36,2,Establishment,125.1,2026-10-17,8.0
+B36,3,Vegetative,535.6,2026-11-09,31.0
+B36,4,Flowering,796.7,2026-11-24,46.0
+B36,5,Fruit set,1060.6,2026-12-09,61.0
+B36,6,First harvest,1321.9,,
+B36,10,End of cycle,2645.3,,
+B37,1,Transplant,0.0,2026-09-21,0.0
+B37,2,Establishment,125.1,2026-09-29,8.0
+B37,3,Vegetative,535.6,2026-10-22,31.0
+B37,4,Flowering,796.7,2026-11-06,46.0
+B37,5,Fruit set,1060.6,2026-11-21,61.0
+B37,6,First harvest,1321.9,2026-12-06,76.0
+B37,10,End of cycle,2645.3,,
+B38,1,Transplant,0.0,2026-09-20,0.0
+B38,2,Establishment,125.1,2026-09-28,8.0
+B38,3,Vegetative,535.6,2026-10-21,31.0
+B38,4,Flowering,796.7,2026-11-05,46.0
+B38,5,Fruit set,1060.6,2026-11-21,62.0
+B38,6,First harvest,1321.9,2026-12-05,76.0
+B38,10,End of cycle,2645.3,,
+B39,1,Transplant,0.0,2026-10-10,0.0
+B39,2,Establishment,125.1,2026-10-18,8.0
+B39,3,Vegetative,535.6,2026-11-10,31.0
+B39,4,Flowering,796.7,2026-11-25,46.0
+B39,5,Fruit set,1060.6,2026-12-10,61.0
+B39,6,First harvest,1321.9,,
+B39,10,End of cycle,2645.3,,
+B40,1,Transplant,0.0,2026-10-10,0.0
+B40,2,Establishment,125.1,2026-10-18,8.0
+B40,3,Vegetative,535.6,2026-11-10,31.0
+B40,4,Flowering,796.7,2026-11-25,46.0
+B40,5,Fruit set,1060.6,2026-12-10,61.0
+B40,6,First harvest,1321.9,,
+B40,10,End of cycle,2645.3,,
+B41,1,Transplant,0.0,2026-10-07,0.0
+B41,2,Establishment,125.1,2026-10-15,8.0
+B41,3,Vegetative,535.6,2026-11-07,31.0
+B41,4,Flowering,796.7,2026-11-22,46.0
+B41,5,Fruit set,1060.6,2026-12-07,61.0
+B41,6,First harvest,1321.9,,
+B41,10,End of cycle,2645.3,,
+B43,1,Transplant,0.0,2026-10-05,0.0
+B43,2,Establishment,125.1,2026-10-13,8.0
+B43,3,Vegetative,535.6,2026-11-05,31.0
+B43,4,Flowering,796.7,2026-11-20,46.0
+B43,5,Fruit set,1060.6,2026-12-05,61.0
+B43,6,First harvest,1321.9,,
+B43,10,End of cycle,2645.3,,
+B44,1,Transplant,0.0,2026-10-05,0.0
+B44,2,Establishment,125.1,2026-10-13,8.0
+B44,3,Vegetative,535.6,2026-11-05,31.0
+B44,4,Flowering,796.7,2026-11-20,46.0
+B44,5,Fruit set,1060.6,2026-12-05,61.0
+B44,6,First harvest,1321.9,,
+B44,10,End of cycle,2645.3,,

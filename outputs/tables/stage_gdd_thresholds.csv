@@ -1,7 +1,8 @@
-stage_no,stage,DAT,threshold_gdd10,threshold_gdd15
-1,Transplant,0,0.0,0.0
-2,Establishment,7,130.8,95.8
-3,Vegetative,30,546.5,396.5
-4,Flowering,45,813.7,588.7
-5,Fruit set,60,1085.8,785.8
-6,First harvest,75,1352.8,977.8
+stage_no,stage,threshold_gdd,n_blocks,spread_gdd
+1,Transplant,0.0,98,0.0
+2,Establishment,125.1,98,15.3
+3,Vegetative,535.6,98,26.9
+4,Flowering,796.7,97,33.2
+5,Fruit set,1060.6,97,43.7
+6,First harvest,1321.9,88,48.0
+10,End of cycle,2645.3,13,171.8

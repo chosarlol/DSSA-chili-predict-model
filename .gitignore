@@ -1,13 +1,30 @@
-# Ignore reference PDFs
-*.pdf
+# ============================================================
+# The only farm data file kept off the repo
+# ============================================================
+# The full field sheet: 98 blocks of plant-level records.
+data/field/QA_QC-Management_DNTY-UKMAC1.csv
 
-# Ignore raw CSV datasets
-*.csv
+# ============================================================
+# Third-party reference material - not ours to redistribute
+# ============================================================
+# Lecture slides, the seed company planting guide, the soil report.
+# The README says where each one came from.
+data/reference/
 
-# ...but keep the result tables the notebook produces
-!outputs/tables/*.csv
-
-# Ignore Jupyter checkpoints and system files
+# ============================================================
+# Build noise and scratch - regenerated, not work
+# ============================================================
+__pycache__/
+*.py[cod]
 .ipynb_checkpoints/
+
+# Results from "python -m src.pipeline test" (management's 4-block sheet).
+# These duplicate the real outputs and would only cause confusion.
+outputs/tables/test/
+outputs/charts/test/
+
+# ============================================================
+# System files
+# ============================================================
 .DS_Store
 Thumbs.db
