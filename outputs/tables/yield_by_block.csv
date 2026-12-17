@@ -1,4 +1,4 @@
-zone,block,planting_date,window_days,heat_days,heavy_rain_days,humid_days,heat_hours,rain_mm,window_start,window_end,loss_percent_raw,loss_percent,loss_factor,plants,kg_per_plant,potential_kg,loss_kg,actual_kg
+zone,block,planting_date,window_days,heat_days,heavy_rain_days,humid_days,heat_hours,rain_mm,window_start,window_end,loss_percent_raw,loss_percent,loss_factor,plants,kg_per_plant,potential_kg,loss_kg,projected_kg
 1,A52,2026-09-07,36,5,0,1,13,134.4,2026-10-17,2026-11-21,2.75,2.75,1.0,12500,1.5,18750.0,515.6,18234.4
 1,A53,2026-09-07,36,5,0,1,13,134.4,2026-10-17,2026-11-21,2.75,2.75,1.0,12500,1.5,18750.0,515.6,18234.4
 1,A54,2026-09-08,36,6,0,1,16,124.7,2026-10-18,2026-11-22,3.25,3.25,1.0,12500,1.5,18750.0,609.4,18140.6

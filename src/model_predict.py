@@ -221,3 +221,106 @@ def model_vs_baseline(lobo_comparison, gdd_surveys):
     out["gdd_better_by_days"] = (out["MAE_schedule_baseline"]
                                  - out["MAE_gdd_model"]).round(2)
     return out.sort_values("stage_no").reset_index(drop=True)
+
+
+
+# ---------------------------------------------------------------------------
+# stages 7, 8 and 9: windows rather than single days
+# ---------------------------------------------------------------------------
+def flag_suspect_window_rows(gdd_surveys):
+    """Mark stage 7-9 rows recorded far earlier than the sheet allows.
+
+    The sheet defines these stages as "75 DAT+". A row at 19 DAT contradicts
+    that, so it is almost certainly a typing error in the date. We flag such
+    rows instead of deleting them, so the count is visible and arguable.
+    """
+    d = gdd_surveys.copy()
+    d["suspect"] = (d["stage_no"].isin(config.WINDOW_STAGES)
+                    & (d["DAT"] < config.WINDOW_STAGE_MIN_DAT))
+    return d
+
+
+def calibrate_windows(gdd_surveys, col="cum_gdd10"):
+    """A GDD range for each window stage, instead of a single threshold.
+
+    We take the middle 50 % of the heat totals recorded for that stage. The
+    result says "this stage happens somewhere between this much heat and that
+    much heat", which is what a window stage actually means.
+    """
+    d = flag_suspect_window_rows(gdd_surveys)
+    d = d[d["stage_no"].isin(config.WINDOW_STAGES) & ~d["suspect"]]
+    d = d.dropna(subset=[col])
+    rows = []
+    for (sno, sname), g in d.groupby(["stage_no", "stage"]):
+        rows.append({
+            "stage_no": sno, "stage": sname, "n_blocks": len(g),
+            "gdd_low": round(g[col].quantile(config.WINDOW_LOW_PCT), 1),
+            "gdd_high": round(g[col].quantile(config.WINDOW_HIGH_PCT), 1),
+            "DAT_low": round(g["DAT"].quantile(config.WINDOW_LOW_PCT), 1),
+            "DAT_high": round(g["DAT"].quantile(config.WINDOW_HIGH_PCT), 1),
+        })
+    return pd.DataFrame(rows).sort_values("stage_no").reset_index(drop=True)
+
+
+def predict_stage_windows(gdd, windows, col="cum_gdd10"):
+    """Predict a start and end DATE for each window stage, per block."""
+    rows = []
+    for block, g in gdd.groupby("block"):
+        g = g.sort_values("DAT")
+        for _, w in windows.iterrows():
+            lo = g[g[col] >= w["gdd_low"]]
+            hi = g[g[col] >= w["gdd_high"]]
+            rows.append({
+                "block": block, "stage_no": w["stage_no"], "stage": w["stage"],
+                "window_start": lo.iloc[0]["date"] if len(lo) else pd.NaT,
+                "window_end": hi.iloc[0]["date"] if len(hi) else pd.NaT,
+                "window_start_DAT": int(lo.iloc[0]["DAT"]) if len(lo) else np.nan,
+                "window_end_DAT": int(hi.iloc[0]["DAT"]) if len(hi) else np.nan,
+            })
+    return pd.DataFrame(rows).sort_values(["block", "stage_no"]).reset_index(drop=True)
+
+
+def window_hit_rate(predicted_windows, gdd_surveys):
+    """Did the recorded date actually fall inside the predicted window?
+
+    This is the window equivalent of "how many days out were we".
+    """
+    actual = gdd_surveys[["block", "stage_no", "survey_date", "DAT"]]
+    d = predicted_windows.merge(actual, on=["block", "stage_no"], how="inner")
+    d = d.dropna(subset=["window_start", "window_end", "survey_date"])
+    d["inside"] = ((d["survey_date"] >= d["window_start"])
+                   & (d["survey_date"] <= d["window_end"]))
+    out = (d.groupby(["stage_no", "stage"])
+             .agg(n=("inside", "size"), inside=("inside", "sum")).reset_index())
+    out["hit_rate_%"] = (100 * out["inside"] / out["n"]).round(1)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# which weather variable actually predicts the stage dates best?
+# ---------------------------------------------------------------------------
+def compare_clocks(gdd, gdd_surveys, clock_cols, stages=None):
+    """Run the whole threshold model once per rival clock and compare the error.
+
+    This is how we answer "combined with the weather data you obtain": rather
+    than assuming air temperature is the right clock, we build one model per
+    weather variable and let the errors decide.
+
+    Every clock is tested the same fair way - leave one block out.
+    """
+    rows = []
+    for col in clock_cols:
+        cum = "cum_" + col
+        if cum not in gdd.columns:
+            continue
+        sub = gdd_surveys
+        if stages is not None:
+            sub = sub[sub["stage_no"].isin(stages)]
+        lobo = leave_one_block_out(gdd, sub, col=cum)
+        err = lobo["error_days"].dropna()
+        rows.append({"clock": col, "n": len(err),
+                     "MAE_days": round(err.abs().mean(), 3),
+                     "worst_days": int(err.abs().max()) if len(err) else None})
+    out = pd.DataFrame(rows).sort_values("MAE_days").reset_index(drop=True)
+    out["rank"] = range(1, len(out) + 1)
+    return out

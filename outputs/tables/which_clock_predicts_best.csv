@@ -1,0 +1,8 @@
+clock,n,MAE_days,worst_days,rank
+days,594,0.081,12,1
+gdd10_10m,593,0.531,11,2
+gdd10,593,0.55,11,3
+gdd_soil,593,0.715,11,4
+gdd_dry,592,0.833,11,5
+gdd_humid_adj,593,0.843,11,6
+gdd_nonstress,591,6.347,27,7

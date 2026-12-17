@@ -1,0 +1,8 @@
+clock,what it means
+days,one unit per day - uses no weather at all
+gdd10,growing degree days from air temperature at 2 m
+gdd10_10m,growing degree days from air temperature at 10 m
+gdd_soil,degree days from soil temperature
+gdd_dry,"heat, but heavy-rain days count for nothing"
+gdd_nonstress,"heat, but heat-stress days count for nothing"
+gdd_humid_adj,"heat, reduced on very humid days"

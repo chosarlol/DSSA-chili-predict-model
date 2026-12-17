@@ -48,9 +48,16 @@ def clean_hourly(df):
     out = df.copy()
     out = out.replace(-999, np.nan)
 
-    limits = {"T2M": (0, 50),        # air temperature in C
-              "RH2M": (0, 100),      # relative humidity in %
-              "PRECTOTCORR": (0, 100)}  # rain in mm per hour
+    # Sensible physical range for every variable the brief asks for.
+    limits = {"T2M": (0, 50),         # air temperature at 2 m, C
+              "T10M": (0, 50),        # air temperature at 10 m, C
+              "RH2M": (0, 100),       # relative humidity at 2 m, %
+              "QV2M": (0, 50),        # specific humidity at 2 m, g/kg
+              "PRECTOTCORR": (0, 100),  # rain, mm per hour
+              "TS": (0, 70),          # soil (earth skin) temperature, C
+              "GWETTOP": (0, 1),      # soil wetness, share
+              "GWETROOT": (0, 1),
+              "GWETPROF": (0, 1)}
     for col, (lo, hi) in limits.items():
         if col in out.columns:
             bad = (out[col] < lo) | (out[col] > hi)
@@ -72,14 +79,32 @@ def daily_table(hourly):
     h = hourly.copy()
     h["date"] = h["datetime"].dt.normalize()
 
-    daily = h.groupby("date").agg(
-        Tmax=("T2M", "max"),
-        Tmin=("T2M", "min"),
-        Tmean=("T2M", "mean"),
-        RHmean=("RH2M", "mean"),
-        rain_mm=("PRECTOTCORR", "sum"),
-        hours=("T2M", "size"),
-    ).reset_index()
+    agg = {
+        "Tmax": ("T2M", "max"),
+        "Tmin": ("T2M", "min"),
+        "Tmean": ("T2M", "mean"),
+        "RHmean": ("RH2M", "mean"),
+        "rain_mm": ("PRECTOTCORR", "sum"),
+        "hours": ("T2M", "size"),
+    }
+    # Air temperature at the second elevation (10 m), if the file has it.
+    if "T10M" in h.columns:
+        agg.update({"Tmax_10m": ("T10M", "max"), "Tmin_10m": ("T10M", "min"),
+                    "Tmean_10m": ("T10M", "mean")})
+    # Specific humidity - a second humidity measure that, unlike relative
+    # humidity, does not move just because the temperature moved.
+    if "QV2M" in h.columns:
+        agg["QVmean"] = ("QV2M", "mean")
+    # Soil temperature and soil wetness, now available hour by hour.
+    if "TS" in h.columns:
+        agg.update({"soilT_max": ("TS", "max"), "soilT_min": ("TS", "min"),
+                    "soilT_mean": ("TS", "mean")})
+    for col, name in [("GWETTOP", "soil_wet_top"), ("GWETROOT", "soil_wet_root"),
+                      ("GWETPROF", "soil_wet_prof")]:
+        if col in h.columns:
+            agg[name] = (col, "mean")
+
+    daily = h.groupby("date").agg(**agg).reset_index()
 
     # Tmid is the usual GDD mean: halfway between the day's high and low.
     # We use Tmid (not the average of all 24 readings) because that is what the
@@ -102,8 +127,9 @@ def daily_table(hourly):
     # keep only complete days, so a half-published last day cannot skew things
     daily = daily[daily["hours"] == 24].reset_index(drop=True)
 
-    for c in ["Tmax", "Tmin", "Tmean", "Tmid", "RHmean", "rain_mm"]:
-        daily[c] = daily[c].round(2)
+    for c in daily.columns:
+        if c not in ("date", "hours") and daily[c].dtype.kind == "f":
+            daily[c] = daily[c].round(3)
     return daily
 
 
@@ -119,6 +145,56 @@ def add_gdd(daily, tbase=None, tbase_check=None):
     out = daily.copy()
     out["gdd%d" % int(tbase)] = (out["Tmid"] - tbase).clip(lower=0).round(2)
     out["gdd%d" % int(tbase_check)] = (out["Tmid"] - tbase_check).clip(lower=0).round(2)
+    return out
+
+
+def add_weather_clocks(daily, tbase=None):
+    """Build several rival "clocks" the crop could be running on.
+
+    The brief asks for the stage prediction to be combined with the weather we
+    downloaded - not temperature alone. Each column below is a different way of
+    turning a day's weather into "how much progress the crop made today". We can
+    then ask which one predicts the recorded stage dates best.
+
+      days          one unit per day - the no-weather baseline
+      gdd10         the standard growing degree day, air temperature at 2 m
+      gdd10_10m     the same, but using air temperature at 10 m
+      gdd_soil      degree days from SOIL temperature instead of air
+      gdd_dry       heat only counts on days that were not waterlogged
+      gdd_nonstress heat only counts on days that were not heat-stressed
+      gdd_humid_adj heat is reduced on very humid days
+
+    The last three are ASSUMPTIONS about how stress slows a plant down. They are
+    here to be tested, not believed.
+    """
+    tbase = config.TBASE if tbase is None else tbase
+    out = daily.copy()
+
+    # the no-weather baseline: every day counts exactly the same
+    out["days"] = 1.0
+
+    if "Tmean_10m" in out.columns and "Tmax_10m" in out.columns:
+        mid10 = (out["Tmax_10m"] + out["Tmin_10m"]) / 2
+        out["gdd10_10m"] = (mid10 - tbase).clip(lower=0)
+
+    if "soilT_max" in out.columns:
+        soil_mid = (out["soilT_max"] + out["soilT_min"]) / 2
+        out["gdd_soil"] = (soil_mid - tbase).clip(lower=0)
+
+    # a heavy-rain day is treated as making no progress
+    out["gdd_dry"] = out["gdd10"].where(~out["heavy_rain_day"], 0.0)
+
+    # a heat-stress day is treated as making no progress
+    out["gdd_nonstress"] = out["gdd10"].where(~out["heat_day"], 0.0)
+
+    # very humid days count for less, in proportion to how humid they were
+    if "RHmean" in out.columns:
+        factor = (1.0 - (out["RHmean"] - 80).clip(lower=0) / 100).clip(lower=0.5)
+        out["gdd_humid_adj"] = out["gdd10"] * factor
+
+    for c in ["gdd10_10m", "gdd_soil", "gdd_dry", "gdd_nonstress", "gdd_humid_adj"]:
+        if c in out.columns:
+            out[c] = out[c].round(3)
     return out
 
 
@@ -163,18 +239,64 @@ def gdd_on_survey_days(gdd, surveys, gdd_cols=("cum_gdd10", "cum_gdd15")):
 # ---------------------------------------------------------------------------
 # soil
 # ---------------------------------------------------------------------------
-def load_soil(path=None):
-    """Read the NASA daily soil file (wetness and soil temperature).
+def load_soil(path=None, hourly=None):
+    """Daily soil temperature and soil wetness.
 
-    This file is dated by day-of-year, so we turn YEAR + DOY back into a date.
+    These used to come from a separate daily download. They now arrive hour by
+    hour inside the main weather file, as the brief asks, so this function
+    averages the hourly readings to one row per day for the charts and tables.
+
+    The hourly detail is not thrown away - it stays in the hourly table, and
+    soil_hourly_profile() below uses it.
     """
-    path = path or config.SOIL_FILE
-    lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
-    header_end = next(i for i, L in enumerate(lines) if "-END HEADER-" in L)
+    if hourly is None:
+        hourly = clean_hourly(load_hourly(path))
+    h = hourly.copy()
+    h["date"] = h["datetime"].dt.normalize()
+    cols = [c for c in [config.SOIL_TEMP_COL] + config.SOIL_WET_COLS if c in h.columns]
+    out = h.groupby("date")[cols].mean().round(3).reset_index()
+    return out
 
-    df = pd.read_csv(path, skiprows=header_end + 1)
-    df = df.replace(-999, np.nan)
-    df["date"] = (pd.to_datetime(df.YEAR.astype(str), format="%Y")
-                  + pd.to_timedelta(df.DOY - 1, unit="D"))
-    df = df.dropna(subset=["GWETTOP"]).reset_index(drop=True)
-    return df
+
+def soil_hourly_profile(hourly):
+    """How soil temperature and wetness move through an average day.
+
+    Worth looking at because it is the thing the hourly download buys us: a
+    daily average cannot show that the soil surface swings through the day
+    while the deeper layers barely move.
+    """
+    h = hourly.copy()
+    h["hour"] = h["datetime"].dt.hour
+    cols = [c for c in [config.SOIL_TEMP_COL] + config.SOIL_WET_COLS if c in h.columns]
+    return h.groupby("hour")[cols].mean().round(3).reset_index()
+
+
+def elevation_comparison(hourly, verbose=True):
+    """Compare air temperature at the two elevations the brief asks for.
+
+    NASA POWER gives air temperature at 2 m and at 10 m. It gives relative
+    humidity only at 2 m - there is no 10 m humidity to download - so for
+    humidity we report the 2 m relative value alongside specific humidity,
+    which is a different measure rather than a different height.
+    """
+    h = hourly
+    rows = []
+    for col, label in [("T2M", "Air temperature at 2 m (C)"),
+                       ("T10M", "Air temperature at 10 m (C)"),
+                       ("RH2M", "Relative humidity at 2 m (%)"),
+                       ("QV2M", "Specific humidity at 2 m (g/kg)"),
+                       (config.SOIL_TEMP_COL, "Soil/skin temperature (C)")]:
+        if col in h.columns:
+            rows.append({"variable": label, "column": col,
+                         "mean": round(h[col].mean(), 2),
+                         "min": round(h[col].min(), 2),
+                         "max": round(h[col].max(), 2)})
+    out = pd.DataFrame(rows)
+    if verbose and "T2M" in h.columns and "T10M" in h.columns:
+        diff = (h["T2M"] - h["T10M"])
+        print("Air temperature, 2 m minus 10 m: mean %+.2f C, range %+.2f to %+.2f C"
+              % (diff.mean(), diff.min(), diff.max()))
+        both = h[["T2M", "T10M"]].dropna()
+        print("The two elevations correlate at r = %.4f"
+              % both["T2M"].corr(both["T10M"]))
+    return out

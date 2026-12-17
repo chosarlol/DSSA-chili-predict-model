@@ -1,8 +1,8 @@
 stage_no,stage,threshold_gdd,n_blocks,spread_gdd
 1,Transplant,0.0,98,0.0
 2,Establishment,125.1,98,15.3
-3,Vegetative,535.6,98,26.9
-4,Flowering,796.7,97,33.2
-5,Fruit set,1060.6,97,43.7
-6,First harvest,1321.9,88,48.0
+3,Vegetative,535.6,98,26.8
+4,Flowering,796.7,97,33.1
+5,Fruit set,1060.6,97,43.6
+6,First harvest,1321.9,88,47.9
 10,End of cycle,2645.3,13,171.8

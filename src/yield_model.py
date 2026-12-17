@@ -46,7 +46,12 @@ def yield_by_block(loss_table, kg_per_plant=None, plants_per_block=None):
     t["kg_per_plant"] = kg
     t["potential_kg"] = (plants * kg)
     t["loss_kg"] = (t["potential_kg"] * t["loss_percent"] / 100).round(1)
-    t["actual_kg"] = (t["potential_kg"] - t["loss_kg"]).round(1)
+    # NOTE ON THE NAME. This is what the block would yield over a COMPLETE
+    # 150-day cycle, minus the assumed weather loss. It is a projection, not a
+    # harvest: most blocks had not finished their cycle when the data ends, so
+    # calling it "actual" would be wrong. harvested_to_date() below gives the
+    # part that had actually been picked.
+    t["projected_kg"] = (t["potential_kg"] - t["loss_kg"]).round(1)
     return t
 
 
@@ -62,7 +67,7 @@ def yield_summary(loss_table):
             "potential_kg": round(t["potential_kg"].sum(), 1),
             "mean_loss_percent": round(t["loss_percent"].mean(), 2),
             "loss_kg": round(t["loss_kg"].sum(), 1),
-            "actual_kg": round(t["actual_kg"].sum(), 1),
+            "projected_kg": round(t["projected_kg"].sum(), 1),
         })
     return pd.DataFrame(rows)
 
@@ -80,7 +85,7 @@ def daily_yield(block_yield, first_harvest_dat=75, n_harvests=None,
     n = config.N_HARVESTS if n_harvests is None else n_harvests
     rows = []
     for _, b in block_yield.iterrows():
-        per_pick = b["actual_kg"] / n
+        per_pick = b["projected_kg"] / n
         for i in range(n):
             dat = first_harvest_dat + i * harvest_gap_days
             rows.append({
@@ -106,3 +111,49 @@ def farm_daily_total(daily):
     out["kg"] = out["kg"].round(1)
     out["cumulative_kg"] = out["kg"].cumsum().round(1)
     return out
+
+
+def harvested_to_date(daily, cutoff):
+    """Split the projected pickings into what had happened and what had not.
+
+    The blocks were planted between July and October, so by the time the data
+    ends most of them are only part-way through their picking season. This
+    function makes that explicit instead of letting one total imply the whole
+    crop is in.
+
+    cutoff is normally the last day of real weather.
+    """
+    cutoff = pd.Timestamp(cutoff)
+    done = daily[daily["date"] <= cutoff]
+    todo = daily[daily["date"] > cutoff]
+    total = daily["kg"].sum()
+    return pd.DataFrame([{
+        "cutoff": cutoff.date(),
+        "pickings_total": len(daily),
+        "pickings_done": len(done),
+        "pickings_still_to_come": len(todo),
+        "harvested_by_cutoff_kg": round(done["kg"].sum(), 1),
+        "still_to_come_kg": round(todo["kg"].sum(), 1),
+        "projected_total_kg": round(total, 1),
+        "percent_already_harvested": round(100 * done["kg"].sum() / total, 1) if total else None,
+        "last_picking_date": daily["date"].max().date(),
+    }])
+
+
+def blocks_completed(blocks, cutoff, cycle_dat=None):
+    """How many blocks had reached each milestone by the cutoff date.
+
+    This is the evidence behind the warning above: if only a fifth of the
+    blocks have finished, a full-season total is mostly forecast.
+    """
+    cycle_dat = config.CYCLE_END_DAT if cycle_dat is None else cycle_dat
+    cutoff = pd.Timestamp(cutoff)
+    b = blocks.dropna(subset=["planting_date"])
+    rows = []
+    for label, dat in [("first harvest", 75), ("3rd picking", 103),
+                       ("last picking", 131), ("end of cycle", cycle_dat)]:
+        reached = int((b["planting_date"] + pd.Timedelta(days=dat) <= cutoff).sum())
+        rows.append({"milestone": "%s (%d DAT)" % (label, dat),
+                     "blocks_reached": reached, "of_blocks": len(b),
+                     "percent": round(100 * reached / len(b), 1)})
+    return pd.DataFrame(rows)

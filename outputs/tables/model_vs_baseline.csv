@@ -4,5 +4,5 @@ stage_no,stage,n,MAE_gdd_model,MAE_schedule_baseline,gdd_better_by_days
 3,Vegetative,98,0.5,0.0,-0.5
 4,Flowering,97,0.56,0.0,-0.56
 5,Fruit set,97,0.72,0.0,-0.72
-6,First harvest,88,0.7,0.0,-0.7
+6,First harvest,88,0.66,0.0,-0.66
 10,End of cycle,17,2.71,2.74,0.03

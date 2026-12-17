@@ -63,7 +63,12 @@ def step2_weather():
 
     daily = wg.daily_table(hourly)
     daily = wg.add_gdd(daily)
+    daily = wg.add_weather_clocks(daily)
     wg.check(daily, "daily weather", "date")
+
+    print()
+    print("Every variable the brief asks for, all hourly:")
+    print(wg.elevation_comparison(hourly).to_string(index=False))
 
     print("\nThe season in one line:")
     print("  %d complete days, %s to %s"
@@ -76,33 +81,58 @@ def step2_weather():
           % (daily.heat_day.sum(), daily.heat_hours.sum(),
              daily.heavy_rain_day.sum(), daily.humid_day.sum()))
 
-    soil = wg.load_soil()
-    wg.check(soil, "daily soil", "date")
+    soil = wg.load_soil(hourly=hourly)
+    wg.check(soil, "daily soil (averaged from the hourly readings)", "date")
+    soil_profile = wg.soil_hourly_profile(hourly)
 
     save(daily, "daily_weather.csv")
     save(soil, "daily_soil.csv")
-    return daily, soil
+    save(soil_profile, "soil_hourly_profile.csv")
+    save(wg.elevation_comparison(hourly, verbose=False), "weather_variables.csv")
+    return daily, soil, soil_profile
 
 
 def step3_gdd(daily, blocks, surveys):
     """Step 3: add up GDD from each block's own planting day."""
-    gdd = wg.cumulative_gdd(daily, blocks)
+    clocks = [c for c in CLOCKS if c in daily.columns]
+    gdd = wg.cumulative_gdd(daily, blocks, gdd_cols=tuple(clocks) + ("gdd15",))
     wg.check(gdd, "cumulative GDD (one row per block per day)", "date")
     print("  blocks covered: %d, crop age reaches %d DAT"
           % (gdd.block.nunique(), gdd.DAT.max()))
     print("  mean GDD per day: %.2f (base %g C)" % (daily.gdd10.mean(), config.TBASE))
 
-    gdd_surveys = wg.gdd_on_survey_days(gdd, surveys)
+    cum_cols = tuple("cum_" + c for c in clocks) + ("cum_gdd15",)
+    gdd_surveys = wg.gdd_on_survey_days(gdd, surveys, gdd_cols=cum_cols)
     have = gdd_surveys.cum_gdd10.notna().sum()
     print("  survey days matched to a GDD total: %d of %d" % (have, len(gdd_surveys)))
 
     save(gdd[["zone", "block", "date", "DAT", "Tmid", "gdd10", "cum_gdd10",
               "cum_gdd15"]], "gdd_by_block.csv")
+    save(clocks_frame(clocks), "weather_clocks.csv")
     save(gdd_surveys, "gdd_on_survey_days.csv")
-    return gdd, gdd_surveys
+    return gdd, gdd_surveys, clocks
 
 
-def step4_stages(gdd, gdd_surveys, cats):
+CLOCKS = ["days", "gdd10", "gdd10_10m", "gdd_soil", "gdd_dry",
+          "gdd_nonstress", "gdd_humid_adj"]
+
+
+def clocks_frame(clocks):
+    """A small table naming each rival clock, for the record."""
+    meaning = {
+        "days": "one unit per day - uses no weather at all",
+        "gdd10": "growing degree days from air temperature at 2 m",
+        "gdd10_10m": "growing degree days from air temperature at 10 m",
+        "gdd_soil": "degree days from soil temperature",
+        "gdd_dry": "heat, but heavy-rain days count for nothing",
+        "gdd_nonstress": "heat, but heat-stress days count for nothing",
+        "gdd_humid_adj": "heat, reduced on very humid days",
+    }
+    return pd.DataFrame([{"clock": c, "what it means": meaning.get(c, "")}
+                         for c in clocks])
+
+
+def step4_stages(gdd, gdd_surveys, cats, clocks=None):
     """Step 4: calibrate the thresholds, predict, and test honestly."""
     # Stages 7, 8 and 9 are windows in the sheet ("75-150 DAT"), not single
     # events, so a single threshold means nothing for them. We keep the stages
@@ -126,6 +156,30 @@ def step4_stages(gdd, gdd_surveys, cats):
     print("\nIs the GDD model better than just using the schedule?")
     print(vs.to_string(index=False))
 
+    # ---- stages 7, 8 and 9: windows, not single days ----
+    windows = mp.calibrate_windows(gdd_surveys)
+    print()
+    print("Stages 7-9 are windows in the sheet, so they get a date RANGE:")
+    print(windows.to_string(index=False))
+    pred_windows = mp.predict_stage_windows(gdd, windows)
+    hits = mp.window_hit_rate(pred_windows, gdd_surveys)
+    suspect = int(mp.flag_suspect_window_rows(gdd_surveys)["suspect"].sum())
+    print()
+    print("Rows recorded before %d DAT, which the sheet's own '75 DAT+' label "
+          "rules out: %d (flagged, not deleted)"
+          % (config.WINDOW_STAGE_MIN_DAT, suspect))
+    print(hits.to_string(index=False))
+
+    # ---- which weather variable actually predicts best? ----
+    clock_table = None
+    if clocks:
+        clock_table = mp.compare_clocks(gdd, scheduled, clocks)
+        print()
+        print("The brief asks to combine the weather with the prediction.")
+        print("So here is one model per weather variable, each tested the same")
+        print("fair way (leave one block out):")
+        print(clock_table.to_string(index=False))
+
     flower_onset = mp.flowering_onset(cats["flowers"]) if "flowers" in cats else None
     fruit_onset = (mp.fruit_set_onset(cats["young_fruits"])
                    if "young_fruits" in cats else None)
@@ -136,6 +190,11 @@ def step4_stages(gdd, gdd_surveys, cats):
                  flower_onset.half_flowering_DAT.max(),
                  flower_onset.half_flowering_DAT.median()))
 
+    save(windows, "stage_windows_7_8_9.csv")
+    save(pred_windows, "stage_windows_predicted.csv")
+    save(hits, "stage_window_hit_rate.csv")
+    if clock_table is not None:
+        save(clock_table, "which_clock_predicts_best.csv")
     save(thresholds, "stage_gdd_thresholds.csv")
     save(predicted, "stage_dates_predicted.csv")
     save(fitted, "stage_error_fitted.csv")
@@ -145,10 +204,11 @@ def step4_stages(gdd, gdd_surveys, cats):
         save(flower_onset, "flowering_onset.csv")
     if fruit_onset is not None:
         save(fruit_onset, "fruitset_onset.csv")
-    return thresholds, predicted, fitted, lobo, vs, flower_onset, fruit_onset
+    return (thresholds, predicted, fitted, lobo, vs, flower_onset, fruit_onset,
+            windows, pred_windows, hits, clock_table)
 
 
-def step5_yield(gdd, df):
+def step5_yield(gdd, df, blocks=None, daily_weather=None):
     """Step 5: stress days, the assumed loss, and the yield estimate."""
     measured = ym.check_measured_yield(df)
     print("Measured harvest columns in the field sheet with any data: %s"
@@ -185,6 +245,15 @@ def step5_yield(gdd, df):
     daily_y = ym.daily_yield(block_yield)
     farm = ym.farm_daily_total(daily_y)
 
+    cutoff = daily_weather["date"].max()
+    progress = ym.blocks_completed(blocks, cutoff)
+    todate = ym.harvested_to_date(daily_y, cutoff)
+    print()
+    print("How much of that is an actual harvest, and how much is forecast?")
+    print(progress.to_string(index=False))
+    print()
+    print(todate.to_string(index=False))
+
     save(by_block, "stress_days_by_block.csv")
     save(window, "stress_days_in_window.csv")
     save(by_phase, "stress_days_by_phase.csv")
@@ -194,12 +263,14 @@ def step5_yield(gdd, df):
     save(summary, "yield_summary.csv")
     save(daily_y, "daily_yield.csv")
     save(farm, "daily_yield_farm_total.csv")
-    return window, loss, block_yield, summary, daily_y, farm
+    save(progress, "block_progress_by_end_of_data.csv")
+    save(todate, "harvested_to_date.csv")
+    return window, loss, block_yield, summary, daily_y, farm, progress, todate
 
 
 def step6_charts(daily, soil, gdd, thresholds, lobo, vs,
                  flower_onset, fruit_onset, loss, farm, cats, gdd_surveys=None,
-                 blocks=None):
+                 blocks=None, soil_profile=None, clock_table=None):
     """Step 6: draw and save every chart."""
     made = [
         plots.planting_dates(blocks),
@@ -214,10 +285,13 @@ def step6_charts(daily, soil, gdd, thresholds, lobo, vs,
         plots.stress_calendar(daily),
         plots.loss_by_block(loss),
         plots.cumulative_harvest(farm),
+        plots.soil_day_profile(soil_profile),
         plots.category_spread(cats),
     ]
     if flower_onset is not None and fruit_onset is not None:
         made.append(plots.flowers_and_fruits(flower_onset, fruit_onset))
+    if clock_table is not None:
+        made.append(plots.clock_comparison(clock_table))
     for p in made:
         print("saved", os.path.basename(p))
     return made
@@ -253,21 +327,24 @@ def run_all(qc_file=None, tag=None):
     df, blocks, surveys, cats = step1_field(qc_file)
 
     print("\n" + "=" * 72, "\nSTEP 2 - WEATHER\n", "=" * 72, sep="")
-    daily, soil = step2_weather()
+    daily, soil, soil_profile = step2_weather()
 
     print("\n" + "=" * 72, "\nSTEP 3 - GROWING DEGREE DAYS\n", "=" * 72, sep="")
-    gdd, gdd_surveys = step3_gdd(daily, blocks, surveys)
+    gdd, gdd_surveys, clocks = step3_gdd(daily, blocks, surveys)
 
     print("\n" + "=" * 72, "\nSTEP 4 - STAGE DATES\n", "=" * 72, sep="")
-    (thresholds, predicted, fitted, lobo, vs,
-     flower_onset, fruit_onset) = step4_stages(gdd, gdd_surveys, cats)
+    (thresholds, predicted, fitted, lobo, vs, flower_onset, fruit_onset,
+     windows, pred_windows, hits, clock_table) = step4_stages(
+        gdd, gdd_surveys, cats, clocks)
 
     print("\n" + "=" * 72, "\nSTEP 5 - STRESS AND YIELD\n", "=" * 72, sep="")
-    window, loss, block_yield, summary, daily_y, farm = step5_yield(gdd, df)
+    (window, loss, block_yield, summary, daily_y, farm,
+     progress, todate) = step5_yield(gdd, df, blocks, daily)
 
     print("\n" + "=" * 72, "\nSTEP 6 - CHARTS\n", "=" * 72, sep="")
     step6_charts(daily, soil, gdd, thresholds, lobo, vs,
-                 flower_onset, fruit_onset, loss, farm, cats, gdd_surveys, blocks)
+                 flower_onset, fruit_onset, loss, farm, cats, gdd_surveys, blocks,
+                 soil_profile, clock_table)
     print("\nDone.")
 
 

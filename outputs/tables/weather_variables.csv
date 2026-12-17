@@ -1,0 +1,6 @@
+variable,column,mean,min,max
+Air temperature at 2 m (C),T2M,27.36,22.05,35.42
+Air temperature at 10 m (C),T10M,27.51,22.63,34.65
+Relative humidity at 2 m (%),RH2M,82.89,42.9,100.0
+Specific humidity at 2 m (g/kg),QV2M,18.82,15.38,22.1
+Soil/skin temperature (C),TS,27.51,21.37,39.12

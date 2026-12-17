@@ -50,19 +50,33 @@ QC_FILE = QC_FILE_REAL
 # The QC guideline: the pass/fail bands the field team worked to (0-45 DAT only).
 QC_GUIDE_FILE = os.path.join(FIELD_DIR, "Guidline QC tests.csv")
 
-# NASA POWER hourly weather at the field's grid square (12.14 N, 104.08 E).
+# NASA POWER HOURLY weather at the field's grid square (12.14 N, 104.08 E).
+# One file holds every variable the brief asks for, all at hourly resolution:
+#   T2M, T10M        air temperature at 2 m and 10 m   (two elevations)
+#   RH2M, QV2M       air humidity: relative at 2 m, specific at 2 m
+#   PRECTOTCORR      rainwater
+#   TS               soil (earth skin) temperature
+#   GWETTOP/ROOT/PROF  soil humidity at three depths
 # Covers 4 Jul 2026 to 16 Dec 2026; real readings stop 13 Dec 2026.
 WEATHER_FILE = os.path.join(
-    WEATHER_DIR, "POWER_hourly_rain_temp_humidity_20260704_20261216_012d14N_104d08E_LST.csv")
+    WEATHER_DIR, "POWER_hourly_ALL_air_soil_rain_20260704_20261216_012d14N_104d08E_LST.csv")
+
+# The soil values now arrive hourly inside WEATHER_FILE, so there is no longer a
+# separate daily soil download. The old daily file is kept in data/soil/superseded.
+SOIL_FILE = WEATHER_FILE
+
+# Columns, grouped by what they measure. Named here so the rest of the code never
+# hard-codes a NASA parameter name.
+AIR_TEMP_COLS = ["T2M", "T10M"]        # two elevations
+AIR_HUMID_COLS = ["RH2M", "QV2M"]      # relative (%) and specific (g/kg)
+RAIN_COL = "PRECTOTCORR"
+SOIL_TEMP_COL = "TS"
+SOIL_WET_COLS = ["GWETTOP", "GWETROOT", "GWETPROF"]   # surface, root zone, profile
 
 # The first download, from a DIFFERENT grid square (12.0 N, 104.0 E).
 # Kept only to show in Step 2 that the grid square choice changes the answer.
 WEATHER_FILE_OTHER_POINT = os.path.join(
     WEATHER_DIR, "POWER_hourly_OTHER_GRID_SQUARE_012d00N_104d00E_LST.csv")
-
-# NASA POWER daily soil wetness and soil temperature, same grid square.
-SOIL_FILE = os.path.join(
-    SOIL_DIR, "POWER_daily_soil_20260704_20261216_012d14N_104d08E_LST.csv")
 
 # Sensor file that came with the course. Checked, has no location column,
 # so it is NOT used as site data - mentioned as general reference only.
@@ -90,6 +104,18 @@ STAGES = {
 SCHEDULED_STAGES = {n: dat for n, (_, dat) in STAGES.items() if dat is not None}
 
 CYCLE_END_DAT = 150   # from the sheet title "AGRONOMIC GROWTH STANDARD (0-150 DAT)"
+
+# Stages 7, 8 and 9 are written in the sheet as WINDOWS ("75 DAT+", "75-150 DAT")
+# rather than a single day, so they get a predicted date RANGE, not one date.
+WINDOW_STAGES = [7, 8, 9]
+
+# The sheet says stages 7-9 happen at 75 DAT or later. Rows recorded much
+# earlier than that contradict the sheet's own definition, so they are flagged
+# as suspect rather than quietly averaged in.
+WINDOW_STAGE_MIN_DAT = 70
+
+# How wide a window to calibrate: the middle 50 % of the recorded dates.
+WINDOW_LOW_PCT, WINDOW_HIGH_PCT = 0.25, 0.75
 
 
 # ---------------------------------------------------------------------------

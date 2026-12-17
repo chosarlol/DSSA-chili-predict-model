@@ -21,6 +21,29 @@ The one piece of genuine timing information comes from the plant counts, not the
 the flower counts put half-flowering at about **41 DAT**, a few days earlier than the
 scheduled 45 DAT visit.
 
+## How this meets the brief
+
+| What the brief asks for | Where it is |
+|---|---|
+| Hourly air temperature **at different elevations** | `T2M` (2 m) and `T10M` (10 m) — notebook `03` §3 |
+| Hourly air humidity | `RH2M` (relative), `QV2M` (specific) — notebook `03` §3 |
+| Hourly rainwater | `PRECTOTCORR` — notebook `03` |
+| Hourly **soil temperature** | `TS` — notebook `03` §6 |
+| Hourly **soil humidity** | `GWETTOP`, `GWETROOT`, `GWETPROF` — notebook `03` §6 |
+| From 0 DAT to end of harvesting | 4 Jul – 13 Dec 2026 (see *Limits* — the last blocks finish Mar 2027, which has not happened) |
+| Calculate GDD | notebook `04`, per block from its own planting date |
+| Prediction model for the date of **each of the 10 stages** | notebook `05` — stages 1–6 and 10 as single dates, 7–9 as windows |
+| **Combined with the weather data** | notebook `05` §5 — seven rival weather clocks, compared |
+| Yield loss due to the weather | notebook `06` §3 |
+| Daily yield, 1st harvest → end of season | notebook `06` §4, `daily_yield.csv` |
+| 1 block = 0.5 ha, 1 ha = 25,000 plants | `src/config.py` |
+| Use the file's data to build the model | per-category tables, notebook `02` §4 |
+| Do not train the data in AI | simple GDD thresholds throughout — no machine learning anywhere |
+
+One clause cannot be fully met: POWER publishes **relative humidity only at 2 m**, so there
+is no 10 m humidity to download. Specific humidity (`QV2M`) is supplied as a second humidity
+measure instead, and notebook `03` says so.
+
 ## Repository layout
 
 ```
@@ -69,7 +92,7 @@ project-final/
 
 | File | What it is |
 |---|---|
-| `POWER_hourly_rain_temp_humidity_20260704_20261216_012d14N_104d08E_LST.csv` | **The one used.** NASA POWER hourly for the farm's grid square. Real readings run to 13 Dec 2026 |
+| `POWER_hourly_ALL_air_soil_rain_20260704_20261216_012d14N_104d08E_LST.csv` | **The one used.** Every variable the brief asks for, all hourly: `T2M`, `T10M`, `RH2M`, `QV2M`, `PRECTOTCORR`, `TS`, `GWETTOP`, `GWETROOT`, `GWETPROF`. Real readings to 13 Dec 2026 |
 | `POWER_hourly_OTHER_GRID_SQUARE_012d00N_104d00E_LST.csv` | A *different* grid square (12.0 N, 104.0 E). Kept only as a warning — see below |
 | `superseded/` | The earlier, shorter download for the same square |
 
@@ -77,7 +100,8 @@ project-final/
 
 | File | What it is |
 |---|---|
-| `POWER_daily_soil_20260704_20261216_012d14N_104d08E_LST.csv` | **The one used.** NASA GWETTOP / GWETROOT / GWETPROF / TS |
+Soil now arrives **hourly inside the weather file**, so there is no separate daily soil download any more.
+
 | `soil_data_set.csv` | Course sensor file. Checked: it has no latitude, longitude or region column, so there is no way to show it describes this farm. **Not used as site data** |
 | `superseded/` | The earlier, shorter download |
 
@@ -102,12 +126,12 @@ stories about this season, so only the farm's own square is used.
 The notebook's files were fetched from the POWER API:
 
 ```
-https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,PRECTOTCORR
-  &community=AG&longitude=104.08&latitude=12.14&start=20260704&end=20261216
-  &format=csv&time-standard=LST
+https://power.larc.nasa.gov/api/temporal/hourly/point
+  ?parameters=T2M,T10M,RH2M,QV2M,PRECTOTCORR,TS,GWETTOP,GWETROOT,GWETPROF
+  &community=AG&longitude=104.08&latitude=12.14
+  &start=20260704&end=20261216&format=csv&time-standard=LST
 
-https://power.larc.nasa.gov/api/temporal/daily/point?parameters=GWETTOP,GWETROOT,GWETPROF,TS
-  &community=AG&longitude=104.08&latitude=12.14&start=20260704&end=20261216&format=csv
+All nine variables, soil included, are available at hourly resolution.
 ```
 
 If you use the web download form instead, note it takes dates as **month/day/year**.
@@ -174,9 +198,14 @@ for reading end to end.
 | Stage thresholds (base 10) | 0 / 125 / 536 / 797 / 1061 / 1322 GDD |
 | GDD model error (leave-one-out) | 0.50–0.72 days for stages 2–6 |
 | **Schedule baseline error** | **0.00 days — the GDD model does not beat it** |
+| **Best of seven weather clocks** | **`days`, which uses no weather at all: 0.08 d vs 0.53 d for the best weather clock** |
+| Air temp 2 m vs 10 m | correlate at r = 0.99; swapping them moves the error by 0.02 days |
+| Stages 7–9 (windows) | 1311–1355 GDD, ≈74–76 DAT; ~50 % of recorded dates land inside |
 | Half-flowering (from flower counts) | ~41 DAT, vs 45 DAT scheduled |
-| Potential yield | 1,838–1,960 t (1,225,000 plants × 1.5–1.6 kg) |
-| After assumed loss (mean 4.4 %) | 1,756–1,873 t |
+| Potential yield | 1,838–1,960 t (1,225,000 plants × 1.5–1.6 kg, = 37.5 t/ha) |
+| Projected after assumed loss (mean 4.4 %) | 1,756–1,873 t |
+| **Actually harvested by 13 Dec** | **1,122 t (64 %) — the rest is forecast past the data** |
+| Blocks that completed their 150-day cycle | 18 of 98 (18 %) |
 
 ## Assumptions
 
@@ -205,7 +234,12 @@ Every one of these lives in `src/config.py`.
 4. **Weather is a grid square, not the farm.**
 5. **One season, one place.** The "GDD adds nothing" finding depends on steady tropical
    heat and would not hold in a temperate season.
-6. **Weather stops 13 Dec**, 3 days before the last field observation.
+6. **Weather stops 13 Dec 2026.** The brief asks for weather "until the end of harvesting",
+   but the last blocks were planted 17 Oct, so their 150 DAT falls on **16 Mar 2027** —
+   93 days past the data. Those days have not happened yet. This is also why 36 % of the
+   projected tonnage is forecast rather than harvest.
+7. **`projected_kg` is not a harvest.** It assumes every block completes a full cycle; only
+   18 % had. `harvested_to_date.csv` gives the part with weather behind it.
 
 ## Using a different data file
 

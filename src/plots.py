@@ -344,3 +344,53 @@ def category_spread(cat_tables, name="5d_category_spread.png"):
                  fontweight="bold")
     fig.tight_layout()
     return _save(fig, name)
+
+
+def clock_comparison(table, name="4d_which_clock_predicts_best.png"):
+    """Average error of each rival "clock" for predicting the stage dates.
+
+    The bar to look at is `days` - the one that uses no weather at all.
+    """
+    d = table.sort_values("MAE_days")
+    colors = [AMBER if c == "days" else BLUE for c in d.clock]
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    ax.barh(range(len(d)), d.MAE_days, color=colors)
+    for i, v in enumerate(d.MAE_days):
+        ax.text(v + 0.05, i, "%.2f" % v, va="center", fontsize=8.5)
+    ax.set_yticks(range(len(d)))
+    ax.set_yticklabels(d.clock)
+    ax.invert_yaxis()
+    ax.set_xlabel("Average error (days) - lower is better")
+    ax.set_xlim(0, d.MAE_days.max() * 1.25)
+    ax.set_title("No weather clock beats simply counting days")
+    ax.plot([], [], lw=6, color=AMBER, label="no weather used")
+    ax.plot([], [], lw=6, color=BLUE, label="uses weather")
+    ax.legend(loc="center right", fontsize=9)
+    return _save(fig, name)
+
+
+def soil_day_profile(profile, name="2e_soil_through_the_day.png"):
+    """Soil temperature and wetness hour by hour through an average day.
+
+    This is what the hourly soil download buys us: the surface swings through
+    the day while the deeper layers barely move. A daily average hides it.
+    """
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.6))
+    axes[0].plot(profile.hour, profile[config.SOIL_TEMP_COL], lw=2.5, color=ORANGE)
+    axes[0].set_xlabel("Hour of day")
+    axes[0].set_ylabel("Soil temperature (C)")
+    axes[0].set_title("Soil surface swings through the day")
+    axes[0].set_xticks(range(0, 24, 4))
+
+    labels = {"GWETTOP": "Surface", "GWETROOT": "Root zone", "GWETPROF": "Whole profile"}
+    for col, colour in zip(config.SOIL_WET_COLS, [BLUE, GREEN, AMBER]):
+        if col in profile.columns:
+            axes[1].plot(profile.hour, profile[col], lw=2.5, color=colour,
+                         label=labels.get(col, col))
+    axes[1].set_xlabel("Hour of day")
+    axes[1].set_ylabel("Soil wetness (0-1)")
+    axes[1].set_title("Deeper soil barely moves")
+    axes[1].set_xticks(range(0, 24, 4))
+    axes[1].legend(fontsize=9)
+    fig.tight_layout()
+    return _save(fig, name)
